@@ -67,7 +67,19 @@ nav button span{display:block;font-size:22px}nav button.on{color:var(--pri);font
 <script>
 const K='spiti-v1',DAYS=['Δευτέρα','Τρίτη','Τετάρτη','Πέμπτη','Παρασκευή','Σάββατο','Κυριακή'],SH=['Δευ','Τρι','Τετ','Πεμ','Παρ','Σαβ','Κυρ'];
 // [emoji, όνομα, λεπτά, φορές/εβδομάδα]
-const LIB=[['🧹','Σκούπισμα',20,3],['🧽','Σφουγγάρισμα',30,2],['🍽️','Πλύσιμο πιάτων',15,7],['🧺','Πλυντήριο ρούχων',15,3],['👕','Δίπλωμα/σιδέρωμα',30,2],['🚽','Καθάρισμα μπάνιου',30,1],['🍳','Καθάρισμα κουζίνας',25,2],['🗑️','Βγάλε τα σκουπίδια',5,4],['🛏️','Αλλαγή σεντονιών',20,1],['🪟','Τζάμια',40,1],['🛒','Ψώνια σούπερ μάρκετ',60,1],['🪴','Πότισμα φυτών',10,2],['🧴','Ξεσκόνισμα',20,2],['🧊','Καθάρισμα ψυγείου',30,1],['🧸','Τακτοποίηση χώρων',15,3]];
+const LIB=[
+['🛏️','Υπν. 1 · Σκούπισμα/σφουγγάρισμα',20,2,'up'],['🧴','Υπν. 1 · Ξεσκόνισμα',15,1,'up'],['🛌','Υπν. 1 · Αλλαγή σεντονιών',20,1,'up'],
+['🛏️','Υπν. 2 · Σκούπισμα/σφουγγάρισμα',20,2,'up'],['🧴','Υπν. 2 · Ξεσκόνισμα',15,1,'up'],['🛌','Υπν. 2 · Αλλαγή σεντονιών',20,1,'up'],
+['🗄️','Αποθηκευτικοί πάνω · Τακτοποίηση ντουλαπών',30,1,'up'],['🧹','Αποθηκευτικοί πάνω · Σκούπισμα/ξεσκόνισμα',15,1,'up'],
+['🚽','Μπάνιο πάνω · Λεκάνη & νιπτήρας',15,2,'up'],['🛁','Μπάνιο πάνω · Ντουζιέρα & πλακάκια',25,1,'up'],['🧽','Μπάνιο πάνω · Σφουγγάρισμα',10,1,'up'],['🧻','Μπάνιο πάνω · Αλλαγή πετσετών',5,1,'up'],
+['🧸','Παιδικό 1 · Μάζεμα παιχνιδιών',10,5,'down'],['🧹','Παιδικό 1 · Σκούπισμα/σφουγγάρισμα',20,2,'down'],['🧴','Παιδικό 1 · Ξεσκόνισμα',10,1,'down'],['🛌','Παιδικό 1 · Αλλαγή σεντονιών',15,1,'down'],
+['🧸','Παιδικό 2 · Μάζεμα παιχνιδιών',10,5,'down'],['🧹','Παιδικό 2 · Σκούπισμα/σφουγγάρισμα',20,2,'down'],['🧴','Παιδικό 2 · Ξεσκόνισμα',10,1,'down'],['🛌','Παιδικό 2 · Αλλαγή σεντονιών',15,1,'down'],
+['🚽','Μπάνιο κάτω · Λεκάνη & νιπτήρας',15,2,'down'],['🛁','Μπάνιο κάτω · Ντουζιέρα & πλακάκια',25,1,'down'],['🧽','Μπάνιο κάτω · Σφουγγάρισμα',10,1,'down'],['🧻','Μπάνιο κάτω · Αλλαγή πετσετών',5,1,'down'],
+['🛋️','Σαλόνι · Σκούπισμα/σφουγγάρισμα',25,3,'down'],['🧴','Σαλόνι · Ξεσκόνισμα',15,1,'down'],['🧺','Σαλόνι · Γρήγορη τακτοποίηση',10,4,'down'],
+['🍽️','Κουζίνα · Πιάτα/πλυντήριο πιάτων',15,7,'down'],['🍳','Κουζίνα · Πάγκοι & εστίες',15,4,'down'],['🧽','Κουζίνα · Σφουγγάρισμα',15,3,'down'],['🧊','Κουζίνα · Καθάρισμα ψυγείου',30,1,'down'],['🗑️','Κουζίνα · Σκουπίδια',5,4,'down'],
+['📦','Αποθήκη κάτω · Τακτοποίηση',30,1,'down'],['🧹','Αποθήκη κάτω · Σκούπισμα',15,1,'down'],
+['🪜','Σκάλα · Σκούπισμα',15,2,'both'],['🧽','Σκάλα · Σφουγγάρισμα',20,1,'both'],['🧺','Πλυντήριο ρούχων',15,3,'both'],['👕','Δίπλωμα ρούχων',20,3,'both'],['♨️','Σιδέρωμα',30,1,'both'],['🛒','Ψώνια σούπερ μάρκετ',60,1,'both'],['🪴','Πότισμα φυτών',10,2,'both']];
+const ZN={up:'⬆️ Πάνω όροφος',down:'⬇️ Κάτω όροφος',both:'🔁 Κοινά / σκάλα'},ZS={up:'⬆️',down:'⬇️',both:'🔁'},ZO={up:0,down:1,both:2};
 const BADGES=[['🌱','Πρώτο βήμα','1 δουλειά',s=>s.done>=1],['🔟','Δεκάρα','10 δουλειές',s=>s.done>=10],['💪','Πενηντάρα','50 δουλειές',s=>s.done>=50],['🏅','Τέλεια μέρα','Όλα της μέρας',s=>s.perfect>=1],['🔥','3 μέρες στη σειρά','Σερί 3',s=>s.streak.n>=3],['🚀','Εβδομάδα φωτιά','Σερί 7',s=>s.streak.n>=7],['⭐','Επίπεδο 5','Φτάσε Επ. 5',s=>lvl(s.xp)>=5],['👑','Βασιλιάς του σπιτιού','10 τέλειες μέρες',s=>s.perfect>=10]];
 const def=()=>({tasks:[],avail:[60,60,60,60,60,120,120],plan:{},xp:0,badges:[],streak:{n:0,last:''},set:{notify:true,time:'08:00'},stats:{},closed:{},done:0,perfect:0,lastN:''});
 let S;try{S=Object.assign(def(),JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){S=def()}
@@ -99,7 +111,7 @@ function closeWeeks(){const cw=monday();
     S.plan[wk].forEach(i=>{const s=S.stats[i.t]=S.stats[i.t]||{p:0,d:0};s.p++;if(i.done)s.d++});S.closed[wk]=1;
     delete S.plan[wk];} // κρατάμε μόνο τα στατιστικά
   if(!S.plan[cw]&&S.tasks.length)gen(cw);save();}
-const items=d=>(S.plan[monday()]||[]).filter(i=>i.d===d&&task(i.t));
+const items=d=>(S.plan[monday()]||[]).filter(i=>i.d===d&&task(i.t)).sort((a,b)=>ZO[task(a.t).zone||'both']-ZO[task(b.t).zone||'both']);
 const load=d=>items(d).reduce((a,i)=>a+task(i.t).mins,0);
 
 function tog(id,ev){
@@ -128,12 +140,13 @@ function advice(){const out=[];
     else if(r===1&&s.p>=6&&t.times<7)out.push({txt:`«${esc(t.name)}»: την κάνεις πάντα! Να τη βάλω ${t.times+1}×/εβδομάδα;`,fn:`tune('${t.id}',1)`});});
   return out}
 function tune(id,d){const t=task(id);if(d)t.times=Math.min(7,Math.max(1,t.times+d));else t.mins=Math.max(10,t.mins-10);S.stats[id]={p:0,d:0};gen(monday());toast('Προσαρμόστηκε ✔');render()}
-function suggest(){const have=S.tasks.map(t=>t.name);return LIB.filter(l=>!have.includes(l[1]))}
-function addLib(i){const l=suggest()[i];S.tasks.push({id:uid(),emoji:l[0],name:l[1],mins:l[2],times:l[3]});gen(monday());render()}
+function suggest(z){const have=S.tasks.map(t=>t.name);return LIB.map((l,i)=>[l,i]).filter(x=>!have.includes(x[0][1])&&(!z||x[0][4]===z))}
+function addLib(i,q){const l=LIB[i];if(!S.tasks.some(t=>t.name===l[1]))S.tasks.push({id:uid(),emoji:l[0],name:l[1],mins:l[2],times:l[3],zone:l[4]});if(!q){gen(monday());render()}}
+function addZone(z){suggest(z).forEach(x=>addLib(x[1],1));gen(monday());toast('Προστέθηκαν ✔');render()}
 
 function taskRow(i,showMove){const t=task(i.t);
   return `<div class="task ${i.done?'done':''}"><button class="chk" aria-label="Ολοκλήρωση" onclick="tog('${i.id}',event)">✓</button>
-  <div class="sp"><div class="nm">${t.emoji} ${esc(t.name)}</div><div class="mut">${t.mins}′ · +${pts(t)} πόντοι</div></div>
+  <div class="sp"><div class="nm">${t.emoji} ${esc(t.name)}</div><div class="mut">${ZS[t.zone||'both']} ${t.mins}′ · +${pts(t)} πόντοι</div></div>
   ${showMove?`<select style="width:auto" aria-label="Μετακίνηση" onchange="mv('${i.id}',this.value)">${SH.map((s,d)=>`<option value="${d}" ${d==i.d?'selected':''}>${s}</option>`).join('')}</select>`:''}</div>`}
 function mv(id,d){S.plan[monday()].find(i=>i.id==id).d=+d;save();render()}
 
@@ -146,7 +159,7 @@ function vToday(){const d=tIdx(),it=items(d),dn=it.filter(i=>i.done).length,tot=
   else if(!it.length)h+=`<div class="card">Τίποτα προγραμματισμένο σήμερα 🎈 Απόλαυσε τον ελεύθερο χρόνο ή δες την εβδομάδα.</div>`;
   else h+=`<div class="card"><div class="mut">${dn}/${it.length} έτοιμες · ${tot}′ συνολικά ${S.avail[d]&&tot>S.avail[d]?`<span class="over"> (πάνω από τα ${S.avail[d]}′ που έχεις)</span>`:''}</div><div class="bar"><i style="width:${Math.round(dn/it.length*100)}%"></i></div>${it.map(i=>taskRow(i,false)).join('')}</div>`;
   const ad=advice();if(ad.length)h+=`<h2>Προσαρμογή για σένα</h2>`+ad.map(a=>`<div class="card row"><div class="sp mut">${a.txt}</div><button class="btn sm" onclick="${a.fn}">Ναι</button></div>`).join('');
-  const sg=suggest().slice(0,4);if(sg.length&&S.tasks.length)h+=`<h2>Ιδέες για δουλειές</h2><div>${sg.map((l,i)=>`<button class="chip" onclick="addLib(${i})">${l[0]} ${l[1]} +</button>`).join('')}</div>`;
+  const sg=suggest().slice(0,4);if(sg.length&&S.tasks.length)h+=`<h2>Ιδέες για δουλειές</h2><div>${sg.map(x=>`<button class="chip" onclick="addLib(${x[1]})">${x[0][0]} ${x[0][1]} +</button>`).join('')}</div>`;
   return h}
 
 function vWeek(){const wk=monday();
@@ -158,7 +171,7 @@ function vWeek(){const wk=monday();
 
 function vAch(){return head()+`<h2>Έπαθλα</h2><div class="badges">${BADGES.map(b=>`<div class="badge ${S.badges.includes(b[1])?'':'lock'}"><span>${b[0]}</span><b>${b[1]}</b><div class="mut">${b[2]}</div></div>`).join('')}</div><div class="card" style="margin-top:14px"><b>Στατιστικά</b><div class="mut">Δουλειές που ολοκλήρωσες: ${S.done}<br>Τέλειες μέρες: ${S.perfect}<br>Τρέχον σερί: ${S.streak.n} μέρες</div></div>`}
 
-function vSet(){const e=editId&&task(editId)||{emoji:'🧹',name:'',mins:20,times:1},sg=suggest();
+function vSet(){const e=editId&&task(editId)||{emoji:'🧹',name:'',mins:20,times:1,zone:'both'},sg=suggest();
   const nt=('Notification' in window)?Notification.permission:'unsupported';
   return `<h1>Ρυθμίσεις</h1>
   <h2>Διαθέσιμος χρόνος (λεπτά ανά ημέρα)</h2><div class="card"><div class="g g7">${SH.map((s,d)=>`<label class="mut" style="text-align:center">${s}<input type="number" inputmode="numeric" min="0" step="5" value="${S.avail[d]}" onchange="S.avail[${d}]=Math.max(0,+this.value||0);save()"></label>`).join('')}</div><p class="mut">Βάλε 0 για μέρα που δεν κάνεις δουλειές. Μετά πάτα «Ξανακατανομή» στην Εβδομάδα.</p><button class="btn sm" onclick="gen(monday());toast('Νέος προγραμματισμός ✔')">Ξανακατανομή τώρα</button></div>
@@ -168,13 +181,14 @@ function vSet(){const e=editId&&task(editId)||{emoji:'🧹',name:'',mins:20,time
   <p class="mut">Η ειδοποίηση εμφανίζεται όταν ανοίξεις την εφαρμογή μετά την ώρα αυτή. Για υπενθύμιση που χτυπά πάντα, πρόσθεσε ημερολόγιο:</p><button class="btn ghost sm" onclick="ics()">📅 Καθημερινή υπενθύμιση στο ημερολόγιο</button></div>
   <h2>${editId?'Επεξεργασία δουλειάς':'Νέα δουλειά'}</h2><div class="card g"><div class="g g2" style="grid-template-columns:70px 1fr"><input id="fe" value="${esc(e.emoji)}" maxlength="4" aria-label="Εικονίδιο"><input id="fn" placeholder="Όνομα, π.χ. Σκούπισμα" value="${esc(e.name)}"></div>
   <div class="g g2"><label class="mut">Διάρκεια (λεπτά)<input id="fm" type="number" inputmode="numeric" min="5" step="5" value="${e.mins}"></label><label class="mut">Φορές / εβδομάδα<input id="ft" type="number" inputmode="numeric" min="1" max="7" value="${e.times}"></label></div>
+  <label class="mut">Όροφος<select id="fz">${Object.keys(ZN).map(z=>`<option value="${z}" ${(e.zone||'both')===z?'selected':''}>${ZN[z]}</option>`).join('')}</select></label>
   <div class="row"><button class="btn sp" onclick="saveTask()">${editId?'Αποθήκευση':'Προσθήκη'}</button>${editId?'<button class="btn ghost" onclick="editId=null;render()">Ακύρωση</button>':''}</div></div>
-  <h2>Οι δουλειές μου (${S.tasks.length})</h2><div class="card">${S.tasks.length?S.tasks.map(t=>`<div class="task"><div class="sp"><div class="nm">${t.emoji} ${esc(t.name)}</div><div class="mut">${t.mins}′ · ${t.times}×/εβδομάδα</div></div><button class="btn ghost sm" onclick="editId='${t.id}';render();scrollTo(0,300)">✏️</button><button class="btn red sm" onclick="delTask('${t.id}')" aria-label="Διαγραφή">🗑</button></div>`).join(''):'<span class="mut">Καμία ακόμα.</span>'}</div>
-  ${sg.length?`<h2>Προτάσεις</h2><div>${sg.map((l,i)=>`<button class="chip" onclick="addLib(${i})">${l[0]} ${l[1]} · ${l[2]}′ · ${l[3]}×</button>`).join('')}</div>`:''}
+  <h2>Οι δουλειές μου (${S.tasks.length})</h2><div class="card">${S.tasks.length?[...S.tasks].sort((a,b)=>ZO[a.zone||'both']-ZO[b.zone||'both']).map(t=>`<div class="task"><div class="sp"><div class="nm">${t.emoji} ${esc(t.name)}</div><div class="mut">${ZS[t.zone||'both']} ${t.mins}′ · ${t.times}×/εβδομάδα</div></div><button class="btn ghost sm" onclick="editId='${t.id}';render();scrollTo(0,300)">✏️</button><button class="btn red sm" onclick="delTask('${t.id}')" aria-label="Διαγραφή">🗑</button></div>`).join(''):'<span class="mut">Καμία ακόμα.</span>'}</div>
+  <h2>Προτάσεις ανά όροφο</h2>${['up','down','both'].map(z=>{const l=suggest(z);return l.length?`<div class="card"><div class="row"><b class="sp">${ZN[z]}</b><button class="btn sm" onclick="addZone('${z}')">Προσθήκη όλων</button></div>${l.map(x=>`<button class="chip" onclick="addLib(${x[1]})">${x[0][0]} ${x[0][1]} · ${x[0][2]}′ · ${x[0][3]}×</button>`).join('')}</div>`:''}).join('')}
   <h2>Δεδομένα</h2><div class="card g"><button class="btn ghost" onclick="exp()">⬇️ Αντίγραφο ασφαλείας</button><label class="btn ghost" style="text-align:center">⬆️ Επαναφορά από αρχείο<input type="file" accept=".json" hidden onchange="imp(this.files[0])"></label><button class="btn red" onclick="if(confirm('Διαγραφή ΟΛΩΝ των δεδομένων;')){S=def();save();render()}">Μηδενισμός εφαρμογής</button></div>`}
 
 function saveTask(){const n=$('#fn').value.trim();if(!n){toast('Γράψε ένα όνομα');return}
-  const o={emoji:$('#fe').value.trim()||'🧹',name:n,mins:Math.max(5,+$('#fm').value||20),times:Math.min(7,Math.max(1,+$('#ft').value||1))};
+  const o={emoji:$('#fe').value.trim()||'🧹',name:n,mins:Math.max(5,+$('#fm').value||20),times:Math.min(7,Math.max(1,+$('#ft').value||1)),zone:$('#fz').value};
   if(editId)Object.assign(task(editId),o);else S.tasks.push({id:uid(),...o});
   editId=null;gen(monday());toast('Αποθηκεύτηκε ✔');render()}
 function delTask(id){if(!confirm('Διαγραφή δουλειάς;'))return;S.tasks=S.tasks.filter(t=>t.id!=id);gen(monday());render()}
