@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0F4C4A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Δουλειές Σπιτιού</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--bg:#EEF3EE;--card:#fff;--ink:#1B2A2A;--mut:#5B6E6C;--pri:#0F4C4A;--acc:#F2B632;--bad:#E4572E;--line:#D5E0D8;--r:16px}
+@media(prefers-color-scheme:dark){:root{--bg:#101B1B;--card:#1A2929;--ink:#E8F0EC;--mut:#93A9A5;--pri:#5FC2B6;--line:#2B3F3E}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 14px) 14px calc(env(safe-area-inset-bottom,0px) + 86px)}
+h1{font-size:22px;margin:0 0 2px}h2{font-size:17px;margin:20px 0 8px}
+.mut{color:var(--mut);font-size:14px}
+.card{background:var(--card);border-radius:var(--r);padding:14px;margin:10px 0;border:1px solid var(--line)}
+.hero{background:var(--pri);color:#fff;border:0}
+@media(prefers-color-scheme:dark){.hero{color:#0b1616}}
+.hero .mut{color:inherit;opacity:.8}
+.bar{height:10px;border-radius:9px;background:rgba(127,127,127,.25);overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .4s}
+.row{display:flex;align-items:center;gap:12px}.sp{flex:1;min-width:0}
+.task{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.task:last-child{border:0}
+.chk{width:30px;height:30px;border-radius:50%;border:2.5px solid var(--pri);background:none;flex:none;display:grid;place-items:center;color:transparent;font-size:18px;cursor:pointer;padding:0}
+.done .chk{background:var(--pri);color:#fff}
+.done .nm{text-decoration:line-through;opacity:.55}
+.nm{font-weight:600}
+button,select,input{font:inherit;color:inherit}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:12px;padding:10px 14px;font-weight:600;cursor:pointer}
+@media(prefers-color-scheme:dark){.btn{color:#0b1616}}
+.btn.ghost{background:none;color:var(--pri);border:1.5px solid var(--pri)}
+.btn.sm{padding:6px 10px;font-size:14px}
+.btn.red{background:var(--bad);color:#fff}
+input,select{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px;width:100%}
+.g{display:grid;gap:8px}.g2{grid-template-columns:1fr 1fr}.g7{grid-template-columns:repeat(7,1fr)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:8px 0}
+.day{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:7px 0;text-align:center;font-size:13px;cursor:pointer}
+.day.on{background:var(--pri);border-color:var(--pri);color:#fff}
+@media(prefers-color-scheme:dark){.day.on{color:#0b1616}}
+.day b{display:block;font-size:11px;font-weight:500;opacity:.8}
+.over{color:var(--bad);font-weight:600}
+.chip{display:inline-block;border:1.5px solid var(--pri);color:var(--pri);border-radius:20px;padding:6px 11px;margin:3px;font-size:14px;cursor:pointer;background:none}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.badge{text-align:center;padding:12px 4px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:13px}
+.badge span{display:block;font-size:30px}.badge.lock{opacity:.35;filter:grayscale(1)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;background:none;border:0;padding:9px 0 8px;font-size:12px;color:var(--mut);cursor:pointer}
+nav button span{display:block;font-size:22px}nav button.on{color:var(--pri);font-weight:700}
+#toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 12px);transform:translate(-50%,-90px);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:14px;transition:transform .35s;z-index:9;max-width:90%;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+.pop{position:fixed;font-size:26px;pointer-events:none;animation:up 1s ease-out forwards;z-index:8}
+@keyframes up{to{transform:translate(var(--x),-130px) scale(1.4);opacity:0}}
+@media(prefers-reduced-motion:reduce){.pop{display:none}.bar i,#toast{transition:none}}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+<nav id="nav"></nav>
+<script>
+const K='spiti-v1',DAYS=['Δευτέρα','Τρίτη','Τετάρτη','Πέμπτη','Παρασκευή','Σάββατο','Κυριακή'],SH=['Δευ','Τρι','Τετ','Πεμ','Παρ','Σαβ','Κυρ'];
+// [emoji, όνομα, λεπτά, φορές/εβδομάδα]
+const LIB=[['🧹','Σκούπισμα',20,3],['🧽','Σφουγγάρισμα',30,2],['🍽️','Πλύσιμο πιάτων',15,7],['🧺','Πλυντήριο ρούχων',15,3],['👕','Δίπλωμα/σιδέρωμα',30,2],['🚽','Καθάρισμα μπάνιου',30,1],['🍳','Καθάρισμα κουζίνας',25,2],['🗑️','Βγάλε τα σκουπίδια',5,4],['🛏️','Αλλαγή σεντονιών',20,1],['🪟','Τζάμια',40,1],['🛒','Ψώνια σούπερ μάρκετ',60,1],['🪴','Πότισμα φυτών',10,2],['🧴','Ξεσκόνισμα',20,2],['🧊','Καθάρισμα ψυγείου',30,1],['🧸','Τακτοποίηση χώρων',15,3]];
+const BADGES=[['🌱','Πρώτο βήμα','1 δουλειά',s=>s.done>=1],['🔟','Δεκάρα','10 δουλειές',s=>s.done>=10],['💪','Πενηντάρα','50 δουλειές',s=>s.done>=50],['🏅','Τέλεια μέρα','Όλα της μέρας',s=>s.perfect>=1],['🔥','3 μέρες στη σειρά','Σερί 3',s=>s.streak.n>=3],['🚀','Εβδομάδα φωτιά','Σερί 7',s=>s.streak.n>=7],['⭐','Επίπεδο 5','Φτάσε Επ. 5',s=>lvl(s.xp)>=5],['👑','Βασιλιάς του σπιτιού','10 τέλειες μέρες',s=>s.perfect>=10]];
+const def=()=>({tasks:[],avail:[60,60,60,60,60,120,120],plan:{},xp:0,badges:[],streak:{n:0,last:''},set:{notify:true,time:'08:00'},stats:{},closed:{},done:0,perfect:0,lastN:''});
+let S;try{S=Object.assign(def(),JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){S=def()}
+const save=()=>localStorage.setItem(K,JSON.stringify(S));
+const $=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dstr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function monday(x){const d=x?new Date(x):new Date();d.setHours(12);d.setDate(d.getDate()-(d.getDay()+6)%7);return dstr(d)}
+const tIdx=()=>(new Date().getDay()+6)%7,today=()=>dstr(new Date());
+const task=id=>S.tasks.find(t=>t.id==id),pts=t=>Math.max(5,t.mins);
+const lvl=xp=>Math.floor(Math.sqrt(xp/50))+1,base=l=>50*(l-1)*(l-1);
+let V='today',sel=tIdx(),editId=null;
+
+function gen(wk){
+  const cur=wk===monday(),old=(S.plan[wk]||[]).filter(i=>task(i.t));
+  const keep=old.filter(i=>i.done||(cur&&i.d<tIdx())),load=[0,0,0,0,0,0,0];
+  keep.forEach(i=>load[i.d]+=task(i.t).mins);
+  const items=[...keep];
+  [...S.tasks].sort((a,b)=>b.mins-a.mins).forEach(t=>{
+    const used=new Set(keep.filter(i=>i.t==t.id).map(i=>i.d));let n=t.times-used.size;
+    while(n-->0){let b=-1,bs=1e9;
+      for(let d=0;d<7;d++){if(used.has(d)||!S.avail[d]||(cur&&d<tIdx()))continue;const sc=(load[d]+t.mins)/S.avail[d];if(sc<bs){bs=sc;b=d}}
+      if(b<0)break;used.add(b);load[b]+=t.mins;items.push({id:uid(),t:t.id,d:b,done:false});}
+  });
+  S.plan[wk]=items;save();
+}
+function closeWeeks(){const cw=monday();
+  for(const wk in S.plan){if(wk>=cw||S.closed[wk])continue;
+    S.plan[wk].forEach(i=>{const s=S.stats[i.t]=S.stats[i.t]||{p:0,d:0};s.p++;if(i.done)s.d++});S.closed[wk]=1;
+    delete S.plan[wk];} // κρατάμε μόνο τα στατιστικά
+  if(!S.plan[cw]&&S.tasks.length)gen(cw);save();}
+const items=d=>(S.plan[monday()]||[]).filter(i=>i.d===d&&task(i.t));
+const load=d=>items(d).reduce((a,i)=>a+task(i.t).mins,0);
+
+function tog(id,ev){
+  const it=S.plan[monday()].find(i=>i.id==id),t=task(it.t),p=pts(t),l0=lvl(S.xp);
+  it.done=!it.done;S.xp=Math.max(0,S.xp+(it.done?p:-p));S.done+=it.done?1:-1;
+  if(it.done){
+    pop(ev,['⭐','✨','🎉']);let msg='+'+p+' πόντοι! '+t.emoji;
+    const td=items(it.d);
+    if(it.d===tIdx()&&td.every(i=>i.done)&&S.streak.last!==today()){
+      const y=new Date();y.setDate(y.getDate()-1);
+      S.streak.n=S.streak.last===dstr(y)?S.streak.n+1:1;S.streak.last=today();S.perfect++;S.xp+=20;
+      msg='🏅 Τέλεια μέρα! +20 μπόνους · σερί '+S.streak.n+' 🔥';}
+    if(lvl(S.xp)>l0)msg='🎊 Επίπεδο '+lvl(S.xp)+'!';
+    BADGES.forEach(b=>{if(!S.badges.includes(b[1])&&b[3](S)){S.badges.push(b[1]);msg='🏆 Νέο έπαθλο: '+b[1]}});
+    toast(msg);}
+  save();render();}
+function pop(ev,a){if(!ev)return;const r=ev.target.getBoundingClientRect();
+  for(let i=0;i<5;i++){const e=document.createElement('div');e.className='pop';e.textContent=a[i%a.length];
+    e.style.left=r.left+'px';e.style.top=r.top+'px';e.style.setProperty('--x',(i-2)*22+'px');document.body.appendChild(e);setTimeout(()=>e.remove(),1000)}}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
+
+function advice(){const out=[];
+  S.tasks.forEach(t=>{const s=S.stats[t.id];if(!s||s.p<3)return;const r=s.d/s.p;
+    if(r<.5&&t.times>1)out.push({txt:`«${esc(t.name)}»: έγιναν ${s.d} από ${s.p} προγραμματισμένες. Μείωση σε ${t.times-1}×/εβδομάδα;`,fn:`tune('${t.id}',-1)`});
+    else if(r<.5&&t.mins>10)out.push({txt:`«${esc(t.name)}»: συχνά μένει ανολοκλήρωτη. Μικρότερη διάρκεια (${Math.max(10,t.mins-10)}′);`,fn:`tune('${t.id}',0)`});
+    else if(r===1&&s.p>=6&&t.times<7)out.push({txt:`«${esc(t.name)}»: την κάνεις πάντα! Να τη βάλω ${t.times+1}×/εβδομάδα;`,fn:`tune('${t.id}',1)`});});
+  return out}
+function tune(id,d){const t=task(id);if(d)t.times=Math.min(7,Math.max(1,t.times+d));else t.mins=Math.max(10,t.mins-10);S.stats[id]={p:0,d:0};gen(monday());toast('Προσαρμόστηκε ✔');render()}
+function suggest(){const have=S.tasks.map(t=>t.name);return LIB.filter(l=>!have.includes(l[1]))}
+function addLib(i){const l=suggest()[i];S.tasks.push({id:uid(),emoji:l[0],name:l[1],mins:l[2],times:l[3]});gen(monday());render()}
+
+function taskRow(i,showMove){const t=task(i.t);
+  return `<div class="task ${i.done?'done':''}"><button class="chk" aria-label="Ολοκλήρωση" onclick="tog('${i.id}',event)">✓</button>
+  <div class="sp"><div class="nm">${t.emoji} ${esc(t.name)}</div><div class="mut">${t.mins}′ · +${pts(t)} πόντοι</div></div>
+  ${showMove?`<select style="width:auto" aria-label="Μετακίνηση" onchange="mv('${i.id}',this.value)">${SH.map((s,d)=>`<option value="${d}" ${d==i.d?'selected':''}>${s}</option>`).join('')}</select>`:''}</div>`}
+function mv(id,d){S.plan[monday()].find(i=>i.id==id).d=+d;save();render()}
+
+function head(){const L=lvl(S.xp),a=base(L),b=base(L+1),p=Math.round((S.xp-a)/(b-a)*100);
+  return `<div class="card hero"><div class="row"><div class="sp"><h1>Επίπεδο ${L}</h1><div class="mut">${S.xp} πόντοι · ${b-S.xp} για το επόμενο</div></div><div style="font-size:30px;text-align:right">🔥${S.streak.n}</div></div><div class="bar"><i style="width:${p}%"></i></div></div>`}
+
+function vToday(){const d=tIdx(),it=items(d),dn=it.filter(i=>i.done).length,tot=it.reduce((a,i)=>a+task(i.t).mins,0);
+  let h=head()+`<h2>Σήμερα · ${DAYS[d]}</h2>`;
+  if(!S.tasks.length)h+=`<div class="card">Δεν έχεις δουλειές ακόμα. Πρόσθεσε τις δικές σου ή διάλεξε από τις προτάσεις στις Ρυθμίσεις.<br><br><button class="btn" onclick="go('set')">Άνοιγμα ρυθμίσεων</button></div>`;
+  else if(!it.length)h+=`<div class="card">Τίποτα προγραμματισμένο σήμερα 🎈 Απόλαυσε τον ελεύθερο χρόνο ή δες την εβδομάδα.</div>`;
+  else h+=`<div class="card"><div class="mut">${dn}/${it.length} έτοιμες · ${tot}′ συνολικά ${S.avail[d]&&tot>S.avail[d]?`<span class="over"> (πάνω από τα ${S.avail[d]}′ που έχεις)</span>`:''}</div><div class="bar"><i style="width:${Math.round(dn/it.length*100)}%"></i></div>${it.map(i=>taskRow(i,false)).join('')}</div>`;
+  const ad=advice();if(ad.length)h+=`<h2>Προσαρμογή για σένα</h2>`+ad.map(a=>`<div class="card row"><div class="sp mut">${a.txt}</div><button class="btn sm" onclick="${a.fn}">Ναι</button></div>`).join('');
+  const sg=suggest().slice(0,4);if(sg.length&&S.tasks.length)h+=`<h2>Ιδέες για δουλειές</h2><div>${sg.map((l,i)=>`<button class="chip" onclick="addLib(${i})">${l[0]} ${l[1]} +</button>`).join('')}</div>`;
+  return h}
+
+function vWeek(){const wk=monday();
+  let h=`<h1>Εβδομάδα</h1><div class="days">${SH.map((s,d)=>`<div class="day ${d==sel?'on':''}" role="button" tabindex="0" onclick="sel=${d};render()"><b>${s}</b>${items(d).filter(i=>i.done).length}/${items(d).length}</div>`).join('')}</div>`;
+  const l=load(sel),a=S.avail[sel];
+  h+=`<div class="card"><div class="row"><div class="sp"><b>${DAYS[sel]}</b></div><div class="${l>a?'over':'mut'}">${l}′ / ${a}′</div></div><div class="bar"><i style="width:${a?Math.min(100,l/a*100):0}%;${l>a?'background:var(--bad)':''}"></i></div>`;
+  h+=items(sel).length?items(sel).map(i=>taskRow(i,true)).join(''):`<div class="mut" style="padding:8px 0">Καμία δουλειά αυτή τη μέρα.</div>`;
+  h+=`</div><button class="btn ghost" onclick="gen('${wk}');toast('Νέος προγραμματισμός ✔');render()">🔄 Ξανακατανομή εβδομάδας</button><p class="mut">Οι ολοκληρωμένες δουλειές μένουν στη θέση τους. Μπορείς να μετακινήσεις κάθε δουλειά με το μενού δεξιά.</p>`;return h}
+
+function vAch(){return head()+`<h2>Έπαθλα</h2><div class="badges">${BADGES.map(b=>`<div class="badge ${S.badges.includes(b[1])?'':'lock'}"><span>${b[0]}</span><b>${b[1]}</b><div class="mut">${b[2]}</div></div>`).join('')}</div><div class="card" style="margin-top:14px"><b>Στατιστικά</b><div class="mut">Δουλειές που ολοκλήρωσες: ${S.done}<br>Τέλειες μέρες: ${S.perfect}<br>Τρέχον σερί: ${S.streak.n} μέρες</div></div>`}
+
+function vSet(){const e=editId&&task(editId)||{emoji:'🧹',name:'',mins:20,times:1},sg=suggest();
+  const nt=('Notification' in window)?Notification.permission:'unsupported';
+  return `<h1>Ρυθμίσεις</h1>
+  <h2>Διαθέσιμος χρόνος (λεπτά ανά ημέρα)</h2><div class="card"><div class="g g7">${SH.map((s,d)=>`<label class="mut" style="text-align:center">${s}<input type="number" inputmode="numeric" min="0" step="5" value="${S.avail[d]}" onchange="S.avail[${d}]=Math.max(0,+this.value||0);save()"></label>`).join('')}</div><p class="mut">Βάλε 0 για μέρα που δεν κάνεις δουλειές. Μετά πάτα «Ξανακατανομή» στην Εβδομάδα.</p><button class="btn sm" onclick="gen(monday());toast('Νέος προγραμματισμός ✔')">Ξανακατανομή τώρα</button></div>
+  <h2>Ειδοποίηση κάθε πρωί</h2><div class="card"><div class="sw"><span>Ενεργή</span><input type="checkbox" style="width:24px;height:24px" ${S.set.notify?'checked':''} onchange="S.set.notify=this.checked;save()"></div>
+  <div class="sw"><span>Ώρα</span><input type="time" style="width:130px" value="${S.set.time}" onchange="S.set.time=this.value;save()"></div>
+  ${nt==='granted'?'<div class="mut">✔ Έχεις δώσει άδεια ειδοποιήσεων.</div>':nt==='unsupported'?'<div class="mut">Η συσκευή δεν υποστηρίζει ειδοποιήσεις εδώ.</div>':'<button class="btn sm" onclick="askN()">Επιτρέπω ειδοποιήσεις</button>'}
+  <p class="mut">Η ειδοποίηση εμφανίζεται όταν ανοίξεις την εφαρμογή μετά την ώρα αυτή. Για υπενθύμιση που χτυπά πάντα, πρόσθεσε ημερολόγιο:</p><button class="btn ghost sm" onclick="ics()">📅 Καθημερινή υπενθύμιση στο ημερολόγιο</button></div>
+  <h2>${editId?'Επεξεργασία δουλειάς':'Νέα δουλειά'}</h2><div class="card g"><div class="g g2" style="grid-template-columns:70px 1fr"><input id="fe" value="${esc(e.emoji)}" maxlength="4" aria-label="Εικονίδιο"><input id="fn" placeholder="Όνομα, π.χ. Σκούπισμα" value="${esc(e.name)}"></div>
+  <div class="g g2"><label class="mut">Διάρκεια (λεπτά)<input id="fm" type="number" inputmode="numeric" min="5" step="5" value="${e.mins}"></label><label class="mut">Φορές / εβδομάδα<input id="ft" type="number" inputmode="numeric" min="1" max="7" value="${e.times}"></label></div>
+  <div class="row"><button class="btn sp" onclick="saveTask()">${editId?'Αποθήκευση':'Προσθήκη'}</button>${editId?'<button class="btn ghost" onclick="editId=null;render()">Ακύρωση</button>':''}</div></div>
+  <h2>Οι δουλειές μου (${S.tasks.length})</h2><div class="card">${S.tasks.length?S.tasks.map(t=>`<div class="task"><div class="sp"><div class="nm">${t.emoji} ${esc(t.name)}</div><div class="mut">${t.mins}′ · ${t.times}×/εβδομάδα</div></div><button class="btn ghost sm" onclick="editId='${t.id}';render();scrollTo(0,300)">✏️</button><button class="btn red sm" onclick="delTask('${t.id}')" aria-label="Διαγραφή">🗑</button></div>`).join(''):'<span class="mut">Καμία ακόμα.</span>'}</div>
+  ${sg.length?`<h2>Προτάσεις</h2><div>${sg.map((l,i)=>`<button class="chip" onclick="addLib(${i})">${l[0]} ${l[1]} · ${l[2]}′ · ${l[3]}×</button>`).join('')}</div>`:''}
+  <h2>Δεδομένα</h2><div class="card g"><button class="btn ghost" onclick="exp()">⬇️ Αντίγραφο ασφαλείας</button><label class="btn ghost" style="text-align:center">⬆️ Επαναφορά από αρχείο<input type="file" accept=".json" hidden onchange="imp(this.files[0])"></label><button class="btn red" onclick="if(confirm('Διαγραφή ΟΛΩΝ των δεδομένων;')){S=def();save();render()}">Μηδενισμός εφαρμογής</button></div>`}
+
+function saveTask(){const n=$('#fn').value.trim();if(!n){toast('Γράψε ένα όνομα');return}
+  const o={emoji:$('#fe').value.trim()||'🧹',name:n,mins:Math.max(5,+$('#fm').value||20),times:Math.min(7,Math.max(1,+$('#ft').value||1))};
+  if(editId)Object.assign(task(editId),o);else S.tasks.push({id:uid(),...o});
+  editId=null;gen(monday());toast('Αποθηκεύτηκε ✔');render()}
+function delTask(id){if(!confirm('Διαγραφή δουλειάς;'))return;S.tasks=S.tasks.filter(t=>t.id!=id);gen(monday());render()}
+function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='spiti-backup.json';a.click()}
+function imp(f){if(!f)return;f.text().then(t=>{try{S=Object.assign(def(),JSON.parse(t));save();toast('Επαναφορά ✔');render()}catch(e){toast('Μη έγκυρο αρχείο')}})}
+function ics(){const [h,m]=S.set.time.split(':'),d=new Date(),ds=dstr(d).replace(/-/g,'');
+  const t=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//spiti//EL\r\nBEGIN:VEVENT\r\nUID:${uid()}@spiti\r\nDTSTAMP:${ds}T000000Z\r\nDTSTART:${ds}T${h}${m}00\r\nRRULE:FREQ=DAILY\r\nSUMMARY:Δουλειές σπιτιού\r\nDESCRIPTION:Άνοιξε την εφαρμογή για το σημερινό πρόγραμμα\r\nBEGIN:VALARM\r\nTRIGGER:PT0M\r\nACTION:DISPLAY\r\nDESCRIPTION:Δουλειές σπιτιού\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR`;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));a.download='spiti-ypenthymisi.ics';a.click()}
+function askN(){Notification.requestPermission().then(()=>{render();notifyNow()})}
+async function notifyNow(){
+  if(!S.set.notify||!('Notification' in window)||Notification.permission!=='granted'||S.lastN===today())return;
+  const n=new Date(),hm=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');if(hm<S.set.time)return;
+  const it=items(tIdx()).filter(i=>!i.done);if(!it.length)return;
+  S.lastN=today();save();
+  const body=it.map(i=>task(i.t).emoji+' '+task(i.t).name).join(' · '),opt={body,icon:'icon-192.png',tag:'daily'};
+  try{const r=await navigator.serviceWorker.ready;r.showNotification('Σήμερα: '+it.length+' δουλειές',opt)}catch(e){new Notification('Σήμερα: '+it.length+' δουλειές',opt)}}
+
+function go(v){V=v;render();scrollTo(0,0)}
+function render(){
+  $('#app').innerHTML={today:vToday,week:vWeek,ach:vAch,set:vSet}[V]();
+  $('#nav').innerHTML=[['today','🏠','Σήμερα'],['week','📆','Εβδομάδα'],['ach','🏆','Έπαθλα'],['set','⚙️','Ρυθμίσεις']].map(n=>`<button class="${V==n[0]?'on':''}" onclick="go('${n[0]}')"><span>${n[1]}</span>${n[2]}</button>`).join('')}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+closeWeeks();render();notifyNow();
+setInterval(notifyNow,60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){closeWeeks();render();notifyNow()}});
+</script>
+</body>
+</html>
